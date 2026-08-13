@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4: Computer Software | SJDC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1a4480; --blue-dark:#0f2b52; --blue-light:#eaf0fa;
+  --red:#c8102e; --red-dark:#8f0b20; --amber:#f5a623;
+  --ink:#1b1f2a; --muted:#5b6478; --border:#dbe2f0; --bg:#f6f8fc; --white:#ffffff;
+  --green:#1b7a3d; --green-bg:#e6f6ea; --red-bg:#fdeaec;
+  --radius:12px; --shadow:0 2px 10px rgba(15,43,82,0.08);
+}
+*{box-sizing:border-box;}
+body{ margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+code, .mono{ font-family:'JetBrains Mono', monospace; }
+
+.site-header{ background:linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%); color:#fff; padding:2.2rem 1.5rem 1.6rem; position:relative; overflow:hidden; }
+.site-header::after{ content:""; position:absolute; inset:0; background-image: radial-gradient(circle at 85% 20%, rgba(200,16,46,0.25), transparent 45%); pointer-events:none; }
+.header-inner{ max-width:1080px; margin:0 auto; position:relative; z-index:1;}
+.eyebrow{ text-transform:uppercase; letter-spacing:0.14em; font-size:0.78rem; font-weight:700; color:#ffd07a; margin:0 0 0.5rem; }
+.site-header h1{ margin:0 0 0.4rem; font-size:2.1rem; font-weight:800; letter-spacing:-0.01em; }
+.site-header p.sub{ margin:0; color:#c9d7ee; font-size:1.02rem; max-width:660px; }
+
+.tabs-wrap{ background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50; box-shadow:0 1px 0 rgba(15,43,82,0.04); }
+.tabs{ max-width:1080px; margin:0 auto; display:flex; gap:0.25rem; overflow-x:auto; padding:0 1rem; }
+.tab-btn{ border:none; background:transparent; font-family:inherit; font-size:0.86rem; font-weight:600; color:var(--muted); padding:1rem 0.8rem; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .15s, border-color .15s; }
+.tab-btn:hover{ color:var(--blue); }
+.tab-btn.active{ color:var(--blue); border-bottom-color:var(--red); }
+
+main{ max-width:1080px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+.panel{ display:none; animation:fadeIn .25s ease; }
+.panel.active{ display:block; }
+@keyframes fadeIn{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);} }
+
+h2.section-title{ font-size:1.5rem; font-weight:800; color:var(--blue-dark); margin:0 0 0.3rem; }
+p.section-lead{ color:var(--muted); margin:0 0 1.6rem; font-size:1rem; max-width:760px; }
+
+.card{ background:#fff; border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:1.5rem; margin-bottom:1.25rem; }
+.card h3{ margin:0 0 0.6rem; color:var(--blue-dark); font-size:1.1rem; }
+
+.definition{ background:var(--blue-light); border:1px solid #cddaf2; border-radius:var(--radius); padding:1.1rem 1.3rem; margin-bottom:1.25rem; }
+.definition strong.term{ color:var(--blue-dark); }
+
+.why-box{ background:#fff7ea; border:1px solid #f4dca6; border-left:4px solid var(--amber); border-radius:8px; padding:1rem 1.2rem; margin:1rem 0; font-size:0.95rem; }
+.why-box .label{ font-weight:700; color:#8a5a00; text-transform:uppercase; font-size:0.72rem; letter-spacing:0.08em; margin-bottom:0.3rem; display:block; }
+
+.grid{ display:grid; gap:1rem; }
+.grid.cols-2{ grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); }
+.grid.cols-3{ grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); }
+.grid.cols-4{ grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); }
+.grid.cols-5{ grid-template-columns:repeat(auto-fit, minmax(125px,1fr)); }
+
+.bloom{ display:inline-block; font-size:0.68rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:0.22rem 0.55rem; border-radius:99px; margin-bottom:0.5rem; }
+.bloom.remember{ background:#e6f0ff; color:#1a4480; }
+.bloom.understand{ background:#e6f6ea; color:#1b7a3d; }
+.bloom.apply{ background:#fdeee0; color:#b45a00; }
+.bloom.analyze{ background:#fdeaec; color:#8f0b20; }
+.bloom.evaluate{ background:#f0e6fa; color:#6a1b9a; }
+
+table.styled{ width:100%; border-collapse:collapse; font-size:0.92rem; }
+table.styled th{ background:var(--blue); color:#fff; text-align:left; padding:0.6rem 0.8rem; }
+table.styled td{ padding:0.6rem 0.8rem; border-bottom:1px solid var(--border); }
+table.styled tr:nth-child(even) td{ background:#f9fbff; }
+
+.btn{ font-family:inherit; font-weight:700; font-size:0.9rem; padding:0.6rem 1.1rem; border-radius:8px; border:none; cursor:pointer; transition:transform .1s, box-shadow .1s; }
+.btn-primary{ background:var(--blue); color:#fff; }
+.btn-primary:hover{ background:var(--blue-dark); }
+.btn-secondary{ background:#fff; color:var(--blue); border:1.5px solid var(--blue); }
+.btn-secondary:hover{ background:var(--blue-light); }
+.btn:active{ transform:scale(0.98); }
+
+footer{ text-align:center; color:var(--muted); font-size:0.82rem; padding:2rem 1rem 3rem; }
+
+/* Stepper (SDLC / install steps) */
+.stepper{ display:flex; flex-wrap:wrap; gap:0.5rem; margin:1rem 0; }
+.step-btn{ flex:1; min-width:110px; border:none; background:var(--blue-light); color:var(--blue-dark); font-family:inherit; font-weight:700; font-size:0.82rem; padding:0.7rem 0.6rem; border-radius:8px; cursor:pointer; transition:all .15s; text-align:center; }
+.step-btn:hover{ background:#dbe6fa; }
+.step-btn.active{ background:var(--blue); color:#fff; }
+.step-detail{ background:var(--blue-light); border-radius:10px; padding:1.1rem 1.3rem; font-size:0.92rem; margin-top:0.5rem; }
+
+/* Flip cards */
+.flip-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:1rem; }
+.flip-card{ perspective:1000px; height:190px; cursor:pointer; }
+.flip-inner{ position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flip-card.flipped .flip-inner{ transform:rotateY(180deg); }
+.flip-front, .flip-back{ position:absolute; inset:0; backface-visibility:hidden; border-radius:var(--radius); padding:1.1rem; display:flex; flex-direction:column; justify-content:center; box-shadow:var(--shadow); }
+.flip-front{ background:var(--blue); color:#fff; text-align:center; align-items:center; }
+.flip-front h4{ margin:0; font-size:0.98rem; }
+.flip-front .hint{ font-size:0.7rem; color:#c9d7ee; margin-top:0.5rem; }
+.flip-back{ background:#fff; border:1.5px solid var(--blue); transform:rotateY(180deg); font-size:0.8rem; color:var(--ink); }
+.flip-back strong{ color:var(--blue-dark); }
+
+/* Accordion */
+.accordion-item{ border:1px solid var(--border); border-radius:10px; margin-bottom:0.6rem; overflow:hidden; }
+.accordion-head{ width:100%; text-align:left; background:#fff; border:none; padding:0.9rem 1.1rem; font-family:inherit; font-weight:700; font-size:0.95rem; color:var(--blue-dark); cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+.accordion-head:hover{ background:var(--blue-light); }
+.accordion-body{ max-height:0; overflow:hidden; transition:max-height .3s ease; background:#fbfcfe; }
+.accordion-body-inner{ padding:0 1.1rem 1rem; font-size:0.9rem; color:var(--ink); }
+.accordion-item.open .accordion-body{ max-height:420px; }
+.accordion-item.open .chev{ transform:rotate(180deg); }
+.chev{ transition:transform .2s; }
+
+/* Quiz */
+.quiz-progress{ height:8px; background:var(--border); border-radius:99px; overflow:hidden; margin-bottom:1.5rem; }
+.quiz-progress-fill{ height:100%; background:var(--red); width:0%; transition:width .2s; }
+.quiz-q{ margin-bottom:1.6rem; padding-bottom:1.4rem; border-bottom:1px solid var(--border); }
+.quiz-q:last-of-type{ border-bottom:none; }
+.quiz-q p.qtext{ font-weight:700; margin:0 0 0.7rem; }
+.quiz-opts{ display:flex; flex-direction:column; gap:0.5rem; }
+.quiz-opt{ display:flex; align-items:center; gap:0.6rem; padding:0.55rem 0.8rem; border:1.5px solid var(--border); border-radius:8px; cursor:pointer; font-size:0.92rem; transition:border-color .15s, background .15s; }
+.quiz-opt:hover{ border-color:var(--blue); }
+.quiz-opt input{ accent-color:var(--blue); }
+.quiz-opt.correct{ border-color:var(--green); background:var(--green-bg); }
+.quiz-opt.incorrect{ border-color:var(--red); background:var(--red-bg); }
+.quiz-score-box{ background:var(--blue-dark); color:#fff; border-radius:var(--radius); padding:1.5rem; text-align:center; margin-bottom:1.5rem; display:none; }
+.quiz-score-box .big{ font-size:2.4rem; font-weight:800; color:#ffd07a; }
+
+/* Reflection */
+textarea.reflect{ width:100%; min-height:110px; font-family:'Inter',sans-serif; font-size:0.92rem; padding:0.8rem; border-radius:8px; border:1.5px solid var(--border); resize:vertical; }
+textarea.reflect:focus{ outline:none; border-color:var(--blue); }
+.model-answer{ display:none; margin-top:0.7rem; background:var(--blue-light); border-radius:8px; padding:0.9rem 1.1rem; font-size:0.9rem; }
+
+@media (max-width:640px){ .site-header h1{ font-size:1.6rem; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <p class="eyebrow">Module 4 &middot; Interactive Learning Activity</p>
+    <h1>Computer Software</h1>
+    <p class="sub">From code to app store &mdash; explore how software is designed, how operating systems and apps work, and how software is acquired, licensed, and maintained. San Joaquin Delta College.</p>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" id="tabNav">
+    <button class="tab-btn active" data-tab="overview">Overview</button>
+    <button class="tab-btn" data-tab="lesson1">4.1 Software Dev</button>
+    <button class="tab-btn" data-tab="lesson2">4.2 Operating Systems</button>
+    <button class="tab-btn" data-tab="lesson3">4.2 Applications</button>
+    <button class="tab-btn" data-tab="lesson4">4.3 Software Life Cycle</button>
+    <button class="tab-btn" data-tab="practice">Practice Quiz</button>
+    <button class="tab-btn" data-tab="reflect">Reflection</button>
+  </nav>
+</div>
+
+<main>
+  <!-- ================= OVERVIEW ================= -->
+  <section class="panel active" id="overview">
+    <h2 class="section-title">Where We're Headed</h2>
+    <p class="section-lead">Hardware is nothing without instructions to follow. This module covers how software is designed and coded, how operating systems and apps work, and how software moves through its life cycle from acquisition to removal.</p>
+
+    <div class="definition">
+      <strong class="term">Software</strong> refers to the electronic instructions that govern a computer's actions in order to provide a computing service.
+    </div>
+
+    <div class="grid cols-4">
+      <div class="card">
+        <span class="bloom remember">Remember</span>
+        <h3>4.1 &middot; Software Dev</h3>
+        <p style="font-size:0.86rem; color:var(--muted); margin:0;">The SDLC, programming languages, and APIs.</p>
+      </div>
+      <div class="card">
+        <span class="bloom understand">Understand</span>
+        <h3>4.2 &middot; Operating Systems</h3>
+        <p style="font-size:0.86rem; color:var(--muted); margin:0;">What an OS does, and the major platforms.</p>
+      </div>
+      <div class="card">
+        <span class="bloom apply">Apply</span>
+        <h3>4.2 &middot; Applications</h3>
+        <p style="font-size:0.86rem; color:var(--muted); margin:0;">App categories, office suites, and licensing.</p>
+      </div>
+      <div class="card">
+        <span class="bloom apply">Apply</span>
+        <h3>4.3 &middot; Life Cycle</h3>
+        <p style="font-size:0.86rem; color:var(--muted); margin:0;">Acquiring, installing, maintaining, uninstalling.</p>
+      </div>
+    </div>
+
+    <div class="why-box">
+      <span class="label">Why This Matters</span>
+      Two basic types of software power every digital device: system software (which assists hardware) and application software (which assists people). Understanding both helps you choose, use, and troubleshoot software more effectively &mdash; whatever platform you're on.
+    </div>
+
+    <h3 style="margin-top:2rem; color:var(--blue-dark);">How to Use This Activity</h3>
+    <ul style="font-size:0.92rem; color:var(--ink);">
+      <li>Work through the tabs in order.</li>
+      <li>Try the SDLC stepper, the OS platform accordion, the app-category flip cards, and the install-steps walkthrough.</li>
+      <li>Finish with the <strong>Practice Quiz</strong> to self-check, then <strong>Reflection</strong> for deeper thinking.</li>
+    </ul>
+  </section>
+  <!-- ================= LESSON 4.1 ================= -->
+  <section class="panel" id="lesson1">
+    <h2 class="section-title">4.1 &middot; Software Development</h2>
+    <p class="section-lead">Turning a software idea into working code.</p>
+
+    <div class="card">
+      <h3>The Software Development Life Cycle (click each stage)</h3>
+      <div class="definition" style="margin-bottom:1rem;">
+        <strong class="term">SDLC:</strong> a five-stage process &mdash; requirements, design, implementation, verification, and maintenance &mdash; sometimes called the waterfall model because development flows from one stage to the next.
+      </div>
+      <div class="stepper" id="sdlcStepper">
+        <button class="step-btn" data-step="requirements">1. Requirements</button>
+        <button class="step-btn" data-step="design">2. Design</button>
+        <button class="step-btn" data-step="implementation">3. Implementation</button>
+        <button class="step-btn" data-step="verification">4. Verification</button>
+        <button class="step-btn" data-step="maintenance">5. Maintenance</button>
+      </div>
+      <div class="step-detail" id="sdlcDetail">Click a stage above to see what happens there.</div>
+    </div>
+
+    <div class="why-box">
+      <span class="label">Why This Matters</span>
+      The SDLC is a cycle: when software reaches maintenance, an improved version often begins development again at requirements. Agile methods like Extreme Programming (XP) use smaller, iterative steps with frequent testing and user feedback instead of one long waterfall.
+    </div>
+
+    <div class="card">
+      <h3>Programming Language Building Blocks</h3>
+      <table class="styled">
+        <tr><th>Tool</th><th>Description</th><th>Example</th></tr>
+        <tr><td>Variables</td><td>Named storage for data</td><td class="mono">x = 12</td></tr>
+        <tr><td>Strings</td><td>A collection of characters</td><td class="mono">str = "algernon"</td></tr>
+        <tr><td>Arrays</td><td>A collection of variables</td><td class="mono">myCars = ["Saab","Volvo"]</td></tr>
+        <tr><td>Arithmetic</td><td>Math with variables</td><td class="mono">y = x + 8</td></tr>
+        <tr><td>Comparison</td><td>Comparing data</td><td class="mono">(x &gt;= 12)</td></tr>
+        <tr><td>Conditionals</td><td>Choosing based on a condition</td><td class="mono">if (x &gt;= 12) {...}</td></tr>
+        <tr><td>Iteration</td><td>Repeating while a condition is true</td><td class="mono">while (x &lt; 12) {...}</td></tr>
+      </table>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Popular Languages</h3>
+        <p style="font-size:0.88rem;"><strong>C, C++, Java, Python</strong> &mdash; general-purpose (Java is used for Android apps; Python is a popular beginner's language). <strong>JavaScript</strong> &mdash; client-side web. <strong>PHP, Ruby</strong> &mdash; server-side web. <strong>SQL</strong> &mdash; databases. <strong>Objective-C/Swift</strong> &mdash; iOS apps.</p>
+      </div>
+      <div class="card">
+        <h3>APIs &amp; SDKs</h3>
+        <p style="font-size:0.88rem;"><strong class="term">API:</strong> a set of programming tools for developing apps on a particular platform &mdash; without APIs, only Apple could make Mac software. <strong class="term">SDK:</strong> a full programming environment (tools + API) for a specific platform, like the iPhone SDK.</p>
+      </div>
+    </div>
+  </section>
+  <!-- ================= LESSON 4.2 OS ================= -->
+  <section class="panel" id="lesson2">
+    <h2 class="section-title">4.2 &middot; Operating Systems</h2>
+    <p class="section-lead">System software that controls the hardware and provides the user interface.</p>
+
+    <div class="definition">
+      <strong class="term">Operating system (OS):</strong> a set of computer programs that runs or controls the computer hardware and acts as a user interface &mdash; managing the processor, RAM, storage, peripherals, and input/output.
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>User Interface</h3>
+        <p style="font-size:0.9rem;">Early operating systems used a <strong>command-based</strong> interface requiring typed commands. Today's default is the <strong>graphical user interface (GUI)</strong> &mdash; icons, windows, menus, and a taskbar, manipulated with a mouse, touch, or stylus.</p>
+      </div>
+      <div class="card">
+        <h3>File Management</h3>
+        <p style="font-size:0.9rem;">The OS converts your logical view of a file (a folder path you understand) into its actual physical storage location. Windows uses NTFS, Mac OS uses HFS+, and Linux uses systems like ext3.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Major Platforms (click to expand)</h3>
+      <div id="accordionOS">
+        <div class="accordion-item">
+          <button class="accordion-head">Microsoft Windows &amp; Windows Phone <span class="chev">&#9660;</span></button>
+          <div class="accordion-body"><div class="accordion-body-inner">Runs on roughly 90% of personal computers. Windows 10 unified the interface across phones, laptops, tablets, and touchscreen PCs, with Cortana as its voice assistant.</div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-head">Apple macOS, iOS &amp; watchOS <span class="chev">&#9660;</span></button>
+          <div class="accordion-body"><div class="accordion-body-inner">macOS is built on UNIX, known for stability and security. iOS powers iPhone and iPad; watchOS runs on Apple Watch. Siri provides a shared voice interface across devices.</div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-head">Google Android &amp; Chrome OS <span class="chev">&#9660;</span></button>
+          <div class="accordion-body"><div class="accordion-body-inner">Android, built on open-source Linux, is the most popular mobile OS worldwide. Chrome OS runs low-cost Chromebooks designed around web apps rather than installed software.</div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-head">Linux <span class="chev">&#9660;</span></button>
+          <div class="accordion-body"><div class="accordion-body-inner">A free, open-source, UNIX-like OS created by Linus Torvalds in 1991. Popular distributions ("distros") include Ubuntu (Debian-based) and Fedora (Red Hat-based).</div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-head">Virtual Machine Software <span class="chev">&#9660;</span></button>
+          <div class="accordion-body"><div class="accordion-body-inner">Lets one OS run inside another (e.g., Windows inside a window on a Mac) via tools like VirtualBox, Parallels, or VMware. Also used on servers to run several virtual servers on one physical machine.</div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-head">Server Operating Systems <span class="chev">&#9660;</span></button>
+          <div class="accordion-body"><div class="accordion-body-inner">Manage many processors and users at once &mdash; examples include Windows Server, Linux, and Oracle Solaris (used by eBay). IBM's z/OS supports thousands of concurrent workloads on mainframes.</div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-head">Embedded Operating Systems <span class="chev">&#9660;</span></button>
+          <div class="accordion-body"><div class="accordion-body-inner">Hardwired into ROM or flash memory to control special-purpose computers like GPS units or car fuel-injection systems. Some are real-time operating systems (RTOS) with strict timing requirements.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-box">
+      <span class="label">Consider This</span>
+      Application software is written for a specific <strong>operating system</strong>, not a specific computer. That's why a developer targeting both iPhone and Android needs two separate versions of the same app, built with two different APIs.
+    </div>
+  </section>
+  <!-- ================= LESSON 4.2 APPS ================= -->
+  <section class="panel" id="lesson3">
+    <h2 class="section-title">4.2 &middot; Applications</h2>
+    <p class="section-lead">Application software is what makes computers useful to people, not just to hardware.</p>
+
+    <div class="card">
+      <h3>App Categories (click to flip)</h3>
+      <div class="flip-grid">
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-front"><h4>Productivity</h4><div class="hint">Click to flip</div></div>
+          <div class="flip-back"><strong>Office suites</strong> and more &mdash; word processing, spreadsheets, presentations, to-do lists, and calculators.</div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-front"><h4>Information</h4><div class="hint">Click to flip</div></div>
+          <div class="flip-back">Weather, maps and navigation, and personal assistants like Siri or Google Assistant that sift online sources for answers.</div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-front"><h4>Communication</h4><div class="hint">Click to flip</div></div>
+          <div class="flip-back">Text, voice, and video &mdash; WhatsApp, Skype, FaceTime, Hangouts. Drawback: everyone you talk to needs the same app.</div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-front"><h4>Creativity</h4><div class="hint">Click to flip</div></div>
+          <div class="flip-back">Music (GarageBand), graphics/photo/video editing (Adobe), and even apps that teach you to code.</div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-front"><h4>Personal Info</h4><div class="hint">Click to flip</div></div>
+          <div class="flip-back">Calendars, contacts, and to-do lists (Outlook), plus newer financial (Apple Pay) and health apps (Fitbit).</div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-front"><h4>Entertainment</h4><div class="hint">Click to flip</div></div>
+          <div class="flip-back">Games, music streaming (Spotify), video (Netflix), and ebooks/audiobooks (Kindle, Audible).</div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-front"><h4>Professional</h4><div class="hint">Click to flip</div></div>
+          <div class="flip-back">CAD software, project management (Microsoft Project), financial/tax software, and custom enterprise systems.</div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Office Suites</h3>
+        <p style="font-size:0.9rem;">A software collection typically including a word processor, spreadsheet, and presentation app. <strong>Microsoft Office</strong> is the most popular; alternatives include <strong>Google Docs/Sheets/Slides</strong>, <strong>Apple iWork</strong>, and free/open-source <strong>Apache OpenOffice</strong>.</p>
+      </div>
+      <div class="card">
+        <h3>Desktop, Mobile &amp; Web Apps</h3>
+        <p style="font-size:0.9rem;"><strong>Installed apps</strong> take full advantage of local hardware (like GPS on a phone). <strong>Web/cloud apps</strong> run in a browser with no installation, but usually need an internet connection.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Software Licenses (click to flip)</h3>
+      <div class="flip-grid">
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-front"><h4>Single-User</h4><div class="hint">Click to flip</div></div>
+          <div class="flip-back">Permits installation on one (sometimes two) computers used by one person &mdash; typical for personal PC software.</div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-front"><h4>Multiuser</h4><div class="hint">Click to flip</div></div>
+          <div class="flip-back">Specifies the number of individual users allowed to install the software.</div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-front"><h4>Concurrent User</h4><div class="hint">Click to flip</div></div>
+          <div class="flip-back">For network-distributed software; limits how many people can use it at the same time, not how many could ever install it.</div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-front"><h4>Site License</h4><div class="hint">Click to flip</div></div>
+          <div class="flip-back">Permits use by everyone at a particular location, such as a college campus.</div>
+        </div></div>
+      </div>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:1rem;"><strong class="term">Freeware</strong> is free but usually closed-source. <strong class="term">Open-source software</strong> (like Linux) is distributed with its source code so anyone can study, modify, and redistribute it, often under a GNU General Public License (GPL).</p>
+    </div>
+  </section>
+  <!-- ================= LESSON 4.3 ================= -->
+  <section class="panel" id="lesson4">
+    <h2 class="section-title">4.3 &middot; The Life Cycle of Software</h2>
+    <p class="section-lead">Acquiring, installing, maintaining, and eventually uninstalling software.</p>
+
+    <div class="card">
+      <h3>Acquiring Software</h3>
+      <p style="font-size:0.9rem;">Software can be <strong>packaged</strong> (boxed/downloaded), a <strong>cloud app</strong> (runs on a web server, needs no install), or <strong>custom-designed</strong> for a business's unique needs. App stores from Apple, Google, and Microsoft made acquiring mobile software fast and centralized &mdash; but also give the platform owner control over what's allowed.</p>
+    </div>
+
+    <div class="card">
+      <h3>Typical PC Installation Steps (click each step)</h3>
+      <div class="stepper" id="installStepper">
+        <button class="step-btn" data-step="1">1. Run Installer</button>
+        <button class="step-btn" data-step="2">2. Installation Wizard</button>
+        <button class="step-btn" data-step="3">3. Agree to License</button>
+        <button class="step-btn" data-step="4">4. Select Location</button>
+        <button class="step-btn" data-step="5">5. Standard or Custom</button>
+        <button class="step-btn" data-step="6">6. Register/Activate</button>
+      </div>
+      <div class="step-detail" id="installDetail">Click a step above to see what happens there.</div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Maintaining Software</h3>
+        <p style="font-size:0.9rem;">Updates fix bugs, patch security holes, and add features. <strong>Critical</strong> bugs let hackers take control of a system &mdash; which is why responding to update requests quickly matters. Microsoft releases patches on the second Tuesday of each month; Apple releases them as needed.</p>
+      </div>
+      <div class="card">
+        <h3>Uninstalling Software</h3>
+        <p style="font-size:0.9rem;">Each OS has its own safe-removal process: Windows uses "Uninstall a program" in Control Panel; Mac OS involves dragging the app to the Trash; mobile devices use press-and-hold or an Application Manager. Leftover files can still slow a system down, which is why cleanup utilities exist.</p>
+      </div>
+    </div>
+
+    <div class="why-box">
+      <span class="label">Consider This</span>
+      U.S. copyright law allows for penalties of up to $150,000 per infringed software title. A software license and a copyright are legally tied together: the copyright grants the owner exclusive rights, and the license tells you what you're actually allowed to do with your copy.
+    </div>
+  </section>
+  <!-- ================= PRACTICE QUIZ ================= -->
+  <section class="panel" id="practice">
+    <h2 class="section-title">Practice Quiz</h2>
+    <p class="section-lead">10 self-check questions covering all lessons. Choose an answer for each, then submit to see your score and correct answers.</p>
+
+    <div class="quiz-progress"><div class="quiz-progress-fill" id="quizProgress"></div></div>
+    <div class="quiz-score-box" id="quizScoreBox">
+      <div style="color:#c9d7ee; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em;">Your Score</div>
+      <div class="big" id="quizScoreText">0 / 10</div>
+    </div>
+
+    <div id="quizForm"></div>
+    <button class="btn btn-primary" id="quizSubmitBtn" onclick="submitQuiz()">Submit Answers</button>
+    <button class="btn btn-secondary" id="quizResetBtn" onclick="resetQuiz()" style="display:none; margin-left:0.5rem;">Try Again</button>
+  </section>
+
+  <!-- ================= REFLECTION ================= -->
+  <section class="panel" id="reflect">
+    <h2 class="section-title">Reflection</h2>
+    <p class="section-lead">Software shapes how we work and create. Write down your own thinking, then compare with a model response if you'd like.</p>
+
+    <div class="card">
+      <span class="bloom evaluate">Evaluate</span>
+      <h3>Apple's App Store is tightly controlled; Google Play is much more open. Which approach do you prefer, and why?</h3>
+      <textarea class="reflect" id="reflect1" placeholder="Type your thoughts here..."></textarea>
+      <button class="btn btn-secondary" style="margin-top:0.6rem;" onclick="toggleModel('model1')">Show a Model Response</button>
+      <div class="model-answer" id="model1">Strong answers weigh specific trade-offs: Apple's control means fewer malicious apps but more censorship and less developer freedom; Google's openness means more choice and lower prices but a higher risk of malware. Neither answer is "correct" &mdash; the strength is in naming the trade-off explicitly.</div>
+    </div>
+
+    <div class="card">
+      <span class="bloom apply">Apply</span>
+      <h3>Would you rather own installed software outright or pay a subscription (like Office 365)?</h3>
+      <textarea class="reflect" id="reflect2" placeholder="Type your thoughts here..."></textarea>
+      <button class="btn btn-secondary" style="margin-top:0.6rem;" onclick="toggleModel('model2')">Show a Model Response</button>
+      <div class="model-answer" id="model2">Consider cost over time versus up front, whether you always have the latest version, and whether losing access if you stop paying matters to you. There's no universally right answer &mdash; it depends on how you use the software.</div>
+    </div>
+
+    <div class="card">
+      <span class="bloom analyze">Analyze</span>
+      <h3>Should programming be taught to all K&ndash;12 students, the way math is?</h3>
+      <textarea class="reflect" id="reflect3" placeholder="Type your thoughts here..."></textarea>
+      <button class="btn btn-secondary" style="margin-top:0.6rem;" onclick="toggleModel('model3')">Show a Model Response</button>
+      <div class="model-answer" id="model3">Consider both the case for it (logical thinking, problem-solving, and a valuable skill in nearly every profession) and the case against (curriculum time is limited, and not everyone needs to code the way everyone needs basic arithmetic).</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Module 4: Computer Software &middot; San Joaquin Delta College &middot; Interactive Learning Activity
+</footer>
+
+<script>
+/* ---------- Tab switching ---------- */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+/* ---------- SDLC Stepper ---------- */
+const sdlcData = {
+  requirements: "Requirements analysis transforms an abstract idea into a concise, complete list of input requirements and a full description of how the software should behave from the user's perspective.",
+  design: "Developers create the software specification, exploring use cases and using tools like flowcharts and pseudocode to design an algorithm for turning input into the desired output.",
+  implementation: "The detailed specification is translated into actual programming code using a programming language.",
+  verification: "Also called testing. In-house alpha testing and external beta testing expose syntax errors (misuse of the language) and logic errors (flaws in the algorithm).",
+  maintenance: "Repairs or enhancements applied after release. Often, when software reaches maintenance, an improved version starts development again at Requirements \u2014 making the SDLC a cycle."
+};
+document.querySelectorAll('#sdlcStepper .step-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#sdlcStepper .step-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('sdlcDetail').innerHTML = '<strong>' + btn.textContent + ':</strong> ' + sdlcData[btn.dataset.step];
+  });
+});
+
+/* ---------- Install Steps Stepper ---------- */
+const installData = {
+  "1": "Download the installation file, or access it on disk. Look for a README file with special instructions.",
+  "2": "Follow the on-screen instructions in the installation wizard. Most software offers recommended default settings.",
+  "3": "You'll be asked to agree to the software license terms \u2014 you cannot proceed with installation without agreeing.",
+  "4": "You may be asked where on your hard drive to install the software. Unless you have an unusual system, the default location is best.",
+  "5": "Standard installation installs the most commonly used components (or all of them). Custom installation lets you pick exactly which components to install.",
+  "6": "Once installed, you may need to register or activate the software \u2014 usually done automatically over the Internet."
+};
+document.querySelectorAll('#installStepper .step-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#installStepper .step-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('installDetail').innerHTML = '<strong>' + btn.textContent + ':</strong> ' + installData[btn.dataset.step];
+  });
+});
+
+/* ---------- Flip cards ---------- */
+document.querySelectorAll('.flip-card').forEach(card => {
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+});
+
+/* ---------- Accordion ---------- */
+document.querySelectorAll('.accordion-head').forEach(head => {
+  head.addEventListener('click', () => {
+    head.parentElement.classList.toggle('open');
+  });
+});
+
+/* ---------- Reflection model answers ---------- */
+function toggleModel(id){
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+/* ---------- Practice Quiz ---------- */
+const quizData = [
+  { q:"The SDLC stage where developers create flowcharts and pseudocode to design an algorithm is called:", opts:["Requirements","Design","Verification","Maintenance"], a:1 },
+  { q:"An error caused by misusing a programming language's rules is called a:", opts:["Logic error","Syntax error","Compiler error","Runtime feature"], a:1 },
+  { q:"An API is best described as:", opts:["A type of computer virus","A set of programming tools for developing apps on a particular platform","A file compression format","A type of operating system"], a:1 },
+  { q:"Which of the following is a core function of an operating system?", opts:["Writing application code for developers","Managing the processor, RAM, storage, and I/O devices","Designing computer hardware","Creating marketing materials for software"], a:1 },
+  { q:"Which operating system is built on UNIX and runs on Apple computers?", opts:["Windows","Android","macOS","Chrome OS"], a:2 },
+  { q:"Which of these is an example of a communication app?", opts:["Microsoft Excel","Skype","Adobe Photoshop","MATLAB"], a:1 },
+  { q:"A concurrent user license limits:", opts:["How many people can ever install the software","How many people can use the software at the same time","How long the software can be used","Which country can use the software"], a:1 },
+  { q:"Open-source software is distributed:", opts:["Only in binary form with no source code","Typically for free, with source code that users can study and modify","Only to government agencies","With no license restrictions of any kind"], a:1 },
+  { q:"During software installation, which step requires you to agree before you can continue?", opts:["Selecting the install location","Choosing standard vs. custom install","Agreeing to the license terms","Registering the software"], a:2 },
+  { q:"Why is it important to respond quickly to software update requests?", opts:["Updates always add new icons","Updates eliminate known bugs and patch security holes","Updates make the software free","Updates are required by law"], a:1 },
+];
+
+function renderQuiz(){
+  const form = document.getElementById('quizForm');
+  form.innerHTML = '';
+  quizData.forEach((item, i) => {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'quiz-q';
+    qDiv.innerHTML = '<p class="qtext">' + (i+1) + '. ' + item.q + '</p>';
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-opts';
+    item.opts.forEach((opt, j) => {
+      const label = document.createElement('label');
+      label.className = 'quiz-opt';
+      label.id = 'q' + i + 'opt' + j;
+      label.innerHTML = '<input type="radio" name="q' + i + '" value="' + j + '"> ' + opt;
+      optsDiv.appendChild(label);
+    });
+    qDiv.appendChild(optsDiv);
+    form.appendChild(qDiv);
+  });
+  updateQuizProgress();
+  form.addEventListener('change', updateQuizProgress);
+}
+
+function updateQuizProgress(){
+  let answered = 0;
+  quizData.forEach((item, i) => {
+    if (document.querySelector('input[name="q' + i + '"]:checked')) answered++;
+  });
+  document.getElementById('quizProgress').style.width = (answered / quizData.length * 100) + '%';
+}
+
+function submitQuiz(){
+  let score = 0;
+  quizData.forEach((item, i) => {
+    const selected = document.querySelector('input[name="q' + i + '"]:checked');
+    const selVal = selected ? parseInt(selected.value, 10) : -1;
+    for (let j = 0; j < item.opts.length; j++) {
+      const optEl = document.getElementById('q' + i + 'opt' + j);
+      optEl.classList.remove('correct','incorrect');
+      if (j === item.a) optEl.classList.add('correct');
+      else if (j === selVal) optEl.classList.add('incorrect');
+    }
+    if (selVal === item.a) score++;
+  });
+  document.getElementById('quizScoreBox').style.display = 'block';
+  document.getElementById('quizScoreText').textContent = score + ' / ' + quizData.length;
+  document.getElementById('quizSubmitBtn').style.display = 'none';
+  document.getElementById('quizResetBtn').style.display = 'inline-block';
+  document.querySelectorAll('#quizForm input[type=radio]').forEach(r => r.disabled = true);
+  window.scrollTo({top: document.getElementById('quizScoreBox').offsetTop - 100, behavior:'smooth'});
+}
+
+function resetQuiz(){
+  document.getElementById('quizScoreBox').style.display = 'none';
+  document.getElementById('quizSubmitBtn').style.display = 'inline-block';
+  document.getElementById('quizResetBtn').style.display = 'none';
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
